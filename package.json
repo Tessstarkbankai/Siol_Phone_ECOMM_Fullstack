@@ -1,0 +1,16 @@
+{
+  "name": "siol-ecomm-fullstack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Combined SiOL E-Commerce client and server repository for single-host deployment",
+  "scripts": {
+    "build": "npm --prefix server install && npm --prefix client install && npm --prefix client run build && npm --prefix server run build",
+    "start": "node server/dist/server.js",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "seed": "npm --prefix server run seed"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

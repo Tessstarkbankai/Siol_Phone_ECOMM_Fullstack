@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Build outputs
+dist/
+client/dist/
+server/dist/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Environment files
+.env
+.env.*
+!.env.production
+client/.env
+client/.env.development
+client/.env.local
+server/.env
+server/.env.*
+
+# Uploads
+server/uploads/
+
+# OS / Editor
+.DS_Store
+*.local
+.vscode/*
+!.vscode/extensions.json
+.idea/
