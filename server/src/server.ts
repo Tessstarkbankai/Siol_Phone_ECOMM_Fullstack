@@ -84,7 +84,9 @@ async function mainEntryFunction() {
         if (
           normalized.endsWith(".vercel.app") ||
           normalized.endsWith(".netlify.app") ||
-          normalized.endsWith(".onrender.com")
+          normalized.endsWith(".onrender.com") ||
+          normalized.endsWith(".hostingersite.com") ||
+          normalized.endsWith(".hostingersite.app")
         ) {
           return callback(null, true);
         }
