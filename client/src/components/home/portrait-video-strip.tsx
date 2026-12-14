@@ -7,55 +7,20 @@ type PortraitVideoStripProps = {
   videos?: CustomerHomeVideo[];
 };
 
-// High-bandwidth CORS-enabled tech smartphone video reels
-const defaultSampleVideos: CustomerHomeVideo[] = [
-  {
-    _id: "sample-1",
-    title: "SiOL 16 Pro Max 4K 120fps Cinematic Test",
-    caption: "SiOL Pro Camera Review",
-    videoUrl:
-      "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
-    createdAt: new Date().toISOString(),
-  },
-  {
-    _id: "sample-2",
-    title: "SiOL S25 Ultra 100x Space Zoom & AI Nightography",
-    caption: "SiOL AI Zoom Test",
-    videoUrl:
-      "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
-    createdAt: new Date().toISOString(),
-  },
-  {
-    _id: "sample-3",
-    title: "SiOL Z Fold6 Multitasking & Stylus Experience",
-    caption: "Dual Display Productivity",
-    videoUrl:
-      "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyBlazes.mp4",
-    createdAt: new Date().toISOString(),
-  },
-  {
-    _id: "sample-4",
-    title: "SiOL 9 Pro XL Live & Magic Audio Eraser",
-    caption: "SiOL Tensor G4 AI",
-    videoUrl:
-      "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4",
-    createdAt: new Date().toISOString(),
-  },
-  {
-    _id: "sample-5",
-    title: "SiOL 13 120Hz Ray Tracing Gaming Benchmark",
-    caption: "Snapdragon 8 Elite 6000mAh",
-    videoUrl:
-      "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4",
-    createdAt: new Date().toISOString(),
-  },
+// Shown fully blurred as "Revealing Soon" until real videos are added from the admin panel.
+const placeholderVideos: CustomerHomeVideo[] = [
+  { _id: "placeholder-1", title: "SiOL Pro Camera Review", caption: "Cinematic Test", videoUrl: "", createdAt: "" },
+  { _id: "placeholder-2", title: "SiOL AI Zoom & Nightography", caption: "AI Camera", videoUrl: "", createdAt: "" },
+  { _id: "placeholder-3", title: "SiOL Multitasking Experience", caption: "Productivity", videoUrl: "", createdAt: "" },
+  { _id: "placeholder-4", title: "SiOL Live Audio Eraser", caption: "SiOL AI", videoUrl: "", createdAt: "" },
+  { _id: "placeholder-5", title: "SiOL Gaming Benchmark", caption: "Performance", videoUrl: "", createdAt: "" },
 ];
 
 export function PortraitVideoStrip({ videos = [] }: PortraitVideoStripProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  const displayVideos =
-    videos && videos.length > 0 ? videos : defaultSampleVideos;
+  const hasRealVideos = Boolean(videos && videos.length > 0);
+  const displayVideos = hasRealVideos ? videos : placeholderVideos;
 
   function scroll(direction: "left" | "right") {
     if (scrollRef.current) {
@@ -109,6 +74,8 @@ export function PortraitVideoStrip({ videos = [] }: PortraitVideoStripProps) {
                   title={video.title}
                   caption={video.caption}
                   autoPlay={true}
+                  comingSoon={!hasRealVideos}
+                  errorAsComingSoon
                 />
               </div>
             ))}
