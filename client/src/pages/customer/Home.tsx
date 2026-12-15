@@ -24,7 +24,8 @@ import { TestimonialsCarousel } from "@/components/home/testimonials-carousel";
 import { CustomerCareBanner } from "@/components/home/customer-care-banner";
 import { CommunityCarousel } from "@/components/home/community-carousel";
 import { InteractivePhoneCompare } from "@/components/home/interactive-phone-compare";
-import { SiolTeaserBanner } from "@/components/home/siol-teaser-banner";
+import { SiolLifestyleCarousel } from "@/components/home/siol-lifestyle-carousel";
+import { SiolImageBanner } from "@/components/home/siol-image-banner";
 import { CustomerProductCard } from "@/components/customer/products/customer-product-card";
 import type { CustomerProduct } from "@/features/customer/products/types";
 
@@ -95,8 +96,8 @@ export function StoreHome() {
       {/* 5. Interactive Side-by-Side Phone Comparison Matrix (Commented out per request) */}
       {/* <InteractivePhoneCompare /> */}
 
-      {/* 5. SiOL Smartphone Teaser Showcase Banner */}
-      <SiolTeaserBanner />
+      {/* 5. SiOL Lifestyle Image Carousel (replaces the old teaser banner) */}
+      <SiolLifestyleCarousel />
 
       {/* 6. Trending Flagships & New Arrivals */}
       {mappedProducts.length > 0 ? (
@@ -142,6 +143,9 @@ export function StoreHome() {
 
       {/* 8. 4K Video Performance & Camera Tests */}
       <PortraitVideoStrip videos={data.videos} />
+
+       {/* 6B. SiOL Single Image Banner */}
+      <SiolImageBanner />
 
       {/* 9. Live Coupons & Exchange Vouchers */}
       {/* {data.coupons.length > 0 ? (
@@ -202,7 +206,7 @@ export function StoreHome() {
           </div>
         </section>
       ) : null} */}
-      {/* 10. OPPO-Style Community Carousel */}
+      {/* 10. SiOL Community Carousel */}
       <CommunityCarousel
         communityImages={data.communityImages}
         banners={data.banners}

@@ -14,7 +14,7 @@ function getEmptyForm(): ProductFormState {
     title: "",
     description: "",
     category: "",
-    brand: "",
+    brand: "SiOL",
     colors: [],
     sizes: [],
     price: "",

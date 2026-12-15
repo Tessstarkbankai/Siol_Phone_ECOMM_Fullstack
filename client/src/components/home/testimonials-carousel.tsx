@@ -11,7 +11,7 @@ const testimonials = [
     product: "SiOL 16 Pro Max",
     tag: "Desert Titanium",
     quote:
-      "The 4K 120fps Dolby Vision and Camera Control button are game changers for travel vlogging. Battery easily lasts 1.5 full days. Delivered in 24 hours with sealed official warranty!",
+      "The 4K cinematic video mode is a game changer for travel vlogging. Battery easily lasts 1.5 full days. Delivered in 24 hours with sealed official SiOL warranty!",
   },
   {
     id: 2,
@@ -31,7 +31,7 @@ const testimonials = [
     product: "SiOL Z Fold6",
     tag: "Silver Shadow",
     quote:
-      "Multitasking on the 7.6-inch inner screen feels like holding an ultra-light laptop. Split screen trading and video editing run butter-smooth without any thermal throttling.",
+      "The big 6.7-inch screen makes split-screen trading and video editing easy, and the 6,000 mAh battery keeps going all day without heating up.",
   },
   {
     id: 4,
@@ -71,7 +71,7 @@ const testimonials = [
     product: "SiOL 13",
     tag: "Emerald Green",
     quote:
-      "Snapdragon 8 Elite is a gaming powerhouse. 185Hz display responsiveness in BGMI is unreal with zero frame drops during prolonged competitive sessions.",
+      "A real gaming powerhouse. The 120Hz display feels unreal in BGMI with zero frame drops during long competitive sessions.",
   },
   {
     id: 8,

@@ -11,27 +11,20 @@ interface DeviceSelectorProps {
 const FALLBACK_DEVICES = [
   {
     _id: "dev-1",
-    title: "SiOL Find X Ultra 5G",
+    title: "SiOL Alpha 6 Pro",
     brand: "SiOL",
     image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=800&auto=format&fit=crop",
-    tier: "Flagship Ultra",
-    chipset: "Snapdragon 8 Elite • Hasselblad Optics",
+    tier: "Flagship",
+    chipset: "SiOL AI Octa-Core • 108MP Pro Camera",
   },
-  {
-    _id: "dev-2",
-    title: "SiOL Find N3 Fold 5G",
-    brand: "SiOL",
-    image: "https://images.unsplash.com/photo-1580910051074-3eb694886505?q=80&w=800&auto=format&fit=crop",
-    tier: "Foldable Flagship",
-    chipset: "Flexion Hinge • Dual 120Hz LTPO",
-  },
+
   {
     _id: "dev-3",
-    title: "SiOL Reno 12 Pro 5G",
+    title: "SiOL Nova 5G",
     brand: "SiOL",
     image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=800&auto=format&fit=crop",
-    tier: "Portrait Master",
-    chipset: "Dimensity 9300 • AI Eraser 2.0",
+    tier: "5G Everyday",
+    chipset: "SiOL 5G Octa-Core • 6,000 mAh Battery",
   },
   {
     _id: "dev-4",

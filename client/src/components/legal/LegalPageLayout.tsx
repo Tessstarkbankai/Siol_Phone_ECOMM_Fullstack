@@ -10,7 +10,7 @@ interface LegalPageLayoutProps {
   title: string;
   subtitle?: string;
   eyebrow?: string;
-  heroImage: string;
+  heroImage?: string;
   lastUpdated: string;
   sections: LegalSection[];
   children: React.ReactNode;
@@ -21,6 +21,7 @@ const POLICY_NAV_LINKS = [
   { label: "Terms of Service", href: "/terms" },
   { label: "Shipping Policy", href: "/shipping-policy" },
   { label: "Return Policy", href: "/return-policy" },
+  { label: "Quality Policy", href: "/quality-policy" },
 ];
 
 export function LegalPageLayout({
@@ -106,15 +107,38 @@ export function LegalPageLayout({
       </nav>
 
       {/* Hero Banner at Start of Section - Clean Pure Image Only (No Text, No Dark Overlay, No Cropping) */}
-      <section className="relative w-full bg-[#f8f9fa] border-b border-[#e5e5e7]">
-        <div className="w-full flex items-center justify-center">
-          <img
-            src={heroImage}
-            alt={title}
-            className="w-full h-auto block select-none"
-          />
-        </div>
-      </section>
+      {heroImage ? (
+        <section className="relative w-full bg-[#f8f9fa] border-b border-[#e5e5e7]">
+          <div className="w-full flex items-center justify-center">
+            <img
+              src={heroImage}
+              alt={title}
+              className="w-full h-auto block select-none"
+            />
+          </div>
+        </section>
+      ) : (
+        <section className="relative w-full bg-[#f5f5f7] border-b border-[#e5e5e7]">
+          <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 py-14 sm:py-20">
+            {eyebrow && (
+              <p className="text-[12px] font-semibold uppercase tracking-wider text-[#0071e3] mb-3">
+                {eyebrow}
+              </p>
+            )}
+            <p
+              aria-hidden="true"
+              className="text-4xl sm:text-5xl font-semibold tracking-tight text-[#1d1d1f] leading-tight"
+            >
+              {title}
+            </p>
+            {subtitle && (
+              <p className="mt-4 max-w-2xl text-[17px] sm:text-[19px] text-[#6e6e73] leading-relaxed">
+                {subtitle}
+              </p>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* Main Content Area */}
       <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 pt-8 sm:pt-12 pb-28 sm:pb-36">

@@ -5,7 +5,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import AutoScroll from "embla-carousel-auto-scroll";
 import type { CustomerHomeCommunityImage, CustomerHomeBanner } from "@/features/customer/home/types";
 
-// Curated high-res flagship community photography fallback items matching OPPO style
+// Curated SiOL community photography fallback items
 const DEFAULT_COMMUNITY_ITEMS: Array<{
   id: string;
   imageUrl: string;
@@ -26,7 +26,7 @@ const DEFAULT_COMMUNITY_ITEMS: Array<{
       imageUrl:
         "https://images.unsplash.com/photo-1580910051074-3eb694886505?q=80&w=1000&auto=format&fit=crop",
       title: "Quick reply speech to text",
-      hashtag: "#SiOLFindFold",
+      hashtag: "#SiOLCommunity",
       link: "/products",
     },
     {
@@ -41,7 +41,7 @@ const DEFAULT_COMMUNITY_ITEMS: Array<{
       id: "comm-4",
       imageUrl:
         "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1200&auto=format&fit=crop",
-      title: "Studio portraiture with Hasselblad colors",
+      title: "Studio portraiture with SiOL Pro Camera",
       hashtag: "#SiOLPortrait",
       link: "/products",
     },
@@ -162,7 +162,7 @@ export function CommunityCarousel({
     return items;
   }, [communityImages, banners]);
 
-  // Split items into clusters of 5 to recreate the exact OPPO 2-row layout:
+  // Split items into clusters of 5 to recreate the 2-row layout:
   // 1 tall featured portrait card (left) + 4 cards in 2x2 grid (right)
   const clusters = React.useMemo(() => {
     const list: Array<{
@@ -236,7 +236,7 @@ export function CommunityCarousel({
 
   return (
     <section className="w-full bg-transparent pt-8 sm:pt-10 md:pt-12 pb-12 sm:pb-16 overflow-hidden select-none">
-      {/* 1. Header Section - Recreating OPPO Header Placement & Typography */}
+      {/* 1. Header Section - Header Placement & Typography */}
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14 mb-5 sm:mb-8">
         <div className="flex items-center justify-between gap-4 mb-2">
           <span className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
@@ -273,7 +273,7 @@ export function CommunityCarousel({
         </div>
       </div>
 
-      {/* 2. Embla AutoScroll Track (Desktop / Tablet: OPPO 2-Row Cluster Layout) */}
+      {/* 2. Embla AutoScroll Track (Desktop / Tablet: 2-Row Cluster Layout) */}
       <div className="hidden sm:block w-full">
         <div className="overflow-hidden cursor-grab active:cursor-grabbing" ref={emblaRef}>
           <div className="flex gap-2 pl-4 sm:pl-8 lg:pl-14">
@@ -300,7 +300,7 @@ export function CommunityCarousel({
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-                  {/* OPPO-style bottom badge */}
+                  {/* Bottom badge */}
                   <div className="absolute bottom-3.5 left-3.5 max-w-[calc(100%-28px)]">
                     <div className="rounded-[4px] bg-[#EFEDE9]/95 backdrop-blur-xs px-3 py-2 shadow-xs transition-transform duration-300 group-hover:-translate-y-0.5">
                       <p className="text-xs sm:text-sm font-medium text-slate-900 truncate">

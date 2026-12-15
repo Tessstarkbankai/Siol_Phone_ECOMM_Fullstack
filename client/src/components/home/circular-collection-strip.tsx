@@ -134,7 +134,7 @@ export function CircularCollectionStrip({ categories }: CircularCollectionStripP
     <section className="relative z-20 w-full py-6 sm:py-10 my-2 sm:my-4 select-none font-[-apple-system,BlinkMacSystemFont,'SF_Pro_Display','SF_Pro_Text',sans-serif] overflow-hidden sm:overflow-visible">
       <div className="mx-auto max-w-7xl px-2 xs:px-4 sm:px-6 lg:px-8 space-y-4 sm:space-y-6 overflow-visible">
 
-        {/* Apple-style Typography Header */}
+        {/* Typography Header */}
         <div className="text-center space-y-1 sm:space-y-1.5 max-w-xl mx-auto px-2">
           <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-primary">
             DISCOVER SIOL
@@ -147,7 +147,7 @@ export function CircularCollectionStrip({ categories }: CircularCollectionStripP
           </p>
         </div>
 
-        {/* MacBook Dock Floating Glass Container with safe headroom and responsive fit on 320px */}
+        {/* Dock-style Floating Glass Container with safe headroom and responsive fit on 320px */}
         <div className="flex justify-center pt-4 sm:pt-8 md:pt-10 pb-2 sm:pb-4 w-full overflow-x-auto scrollbar-none px-1">
           <div
             onMouseMove={handleMouseMove}
@@ -179,7 +179,7 @@ export function CircularCollectionStrip({ categories }: CircularCollectionStripP
                     />
                   </div>
 
-                  {/* Category Title in Apple Font */}
+                  {/* Category Title */}
                   <span
                     className={`mt-1 sm:mt-2 text-[9px] xs:text-[10px] sm:text-[11px] md:text-xs font-semibold tracking-tight leading-[1.15] text-center transition-colors duration-200 line-clamp-2 h-[22px] sm:h-auto flex items-center justify-center w-full max-w-[48px] xs:max-w-[54px] sm:max-w-[84px] md:max-w-[96px] ${
                       isHovered ? "text-primary" : "text-neutral-800"

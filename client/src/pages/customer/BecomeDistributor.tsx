@@ -82,7 +82,6 @@ const TERRITORIES = [
 
 const PRODUCT_CATEGORIES = [
   "Ultra Flagship Smartphones",
-  "Foldable & Flip Devices",
   "AI & Pro Series Phones",
   "Gaming Phones & Esports Gear",
   "Smart Wearables & Audio",
@@ -297,11 +296,11 @@ export default function BecomeDistributorPage() {
             </div>
 
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-              Become an Authorized Nexus Distributor
+              Become an Authorized SiOL Distributor
             </h1>
 
             <p className="text-neutral-300 text-sm sm:text-base leading-relaxed">
-              Partner with Nexus to distribute genuine smartphones, foldables, and next-gen mobile electronics across your region. Receive direct brand stock allocation, guaranteed margins, priority supply, and dedicated enterprise account management.
+              Partner with SiOL to distribute genuine SiOL smartphones, keypad phones and accessories across your region. Receive direct brand stock allocation, guaranteed margins, priority supply, and dedicated enterprise account management.
             </p>
 
             {/* Credibility Badges */}

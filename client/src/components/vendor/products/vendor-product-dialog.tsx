@@ -28,7 +28,7 @@ import { ImagePicker } from "@/components/admin/products/image-picker";
 import { BannerPicker } from "@/components/admin/products/banner-picker";
 import { Button } from "@/components/ui/button";
 import { useVendorProductForm } from "@/features/vendor/use-vendor-product-form";
-import { createVendorCategory, getVendorBrands } from "@/features/vendor/api";
+import { createVendorCategory } from "@/features/vendor/api";
 import { Plus } from "lucide-react";
 import { toast } from "sonner";
 
@@ -56,31 +56,9 @@ export function VendorProductDialog({
   const [newCategoryName, setNewCategoryName] = useState("");
   const [addingCategoryLoading, setAddingCategoryLoading] = useState(false);
 
-  const [brandsList, setBrandsList] = useState<string[]>([...BRANDS]);
-  const [isAddingBrand, setIsAddingBrand] = useState(false);
-  const [newBrandName, setNewBrandName] = useState("");
-
   useEffect(() => {
     setLocalCategories(categories);
   }, [categories]);
-
-  useEffect(() => {
-    async function fetchBrands() {
-      try {
-        const serverBrands = await getVendorBrands();
-        if (serverBrands && serverBrands.length > 0) {
-          setBrandsList((prev) =>
-            Array.from(new Set([...prev, ...serverBrands])).sort((a, b) =>
-              a.localeCompare(b),
-            ),
-          );
-        }
-      } catch (err) {
-        // fallback to standard BRANDS list
-      }
-    }
-    void fetchBrands();
-  }, []);
 
   const {
     formValues,
@@ -102,13 +80,6 @@ export function VendorProductDialog({
     onSaved,
     onClose: () => onOpenChange(false),
   });
-
-  // Ensure current product brand is in the brands list if editing
-  useEffect(() => {
-    if (formValues.brand && !brandsList.includes(formValues.brand)) {
-      setBrandsList((prev) => [formValues.brand, ...prev]);
-    }
-  }, [formValues.brand, brandsList]);
 
   async function handleSaveNewCategory() {
     const trimmed = newCategoryName.trim();
@@ -137,21 +108,6 @@ export function VendorProductDialog({
     }
   }
 
-  function handleSaveNewBrand() {
-    const trimmed = newBrandName.trim();
-    if (!trimmed) {
-      toast.error("Please enter a brand name");
-      return;
-    }
-    setBrandsList((prev) => {
-      if (prev.includes(trimmed)) return prev;
-      return [...prev, trimmed].sort((a, b) => a.localeCompare(b));
-    });
-    updateField("brand", trimmed);
-    toast.success(`Brand "${trimmed}" selected!`);
-    setNewBrandName("");
-    setIsAddingBrand(false);
-  }
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -267,73 +223,24 @@ export function VendorProductDialog({
           {/* Section 2: Pricing, Stock & Brand */}
           <div className="grid gap-4 md:grid-cols-4">
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
-                <Label htmlFor="brand" className="text-xs font-bold">
-                  Brand <span className="text-destructive">*</span>
-                </Label>
-                <button
-                  type="button"
-                  onClick={() => setIsAddingBrand((v) => !v)}
-                  className="text-[11px] font-semibold text-primary hover:underline inline-flex items-center gap-1"
-                >
-                  <Plus className="h-3 w-3" />
-                  {isAddingBrand ? "Cancel" : "Add Brand"}
-                </button>
-              </div>
-
-              {isAddingBrand ? (
-                <div className="flex items-center gap-1.5 p-1 rounded-xl bg-muted/40 border border-border">
-                  <Input
-                    value={newBrandName}
-                    onChange={(e) => setNewBrandName(e.target.value)}
-                    placeholder="Brand name..."
-                    className="h-8 text-xs rounded-lg flex-1"
-                    autoFocus
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") {
-                        e.preventDefault();
-                        handleSaveNewBrand();
-                      }
-                    }}
-                  />
-                  <Button
-                    type="button"
-                    size="sm"
-                    onClick={handleSaveNewBrand}
-                    className="h-8 text-xs rounded-lg px-2.5 font-semibold"
-                  >
-                    Add
-                  </Button>
-                </div>
-              ) : (
-                <Select
-                  value={formValues.brand}
-                  onValueChange={(val) => {
-                    if (val === "__add_new_brand__") {
-                      setIsAddingBrand(true);
-                    } else {
-                      updateField("brand", val);
-                    }
-                  }}
-                >
-                  <SelectTrigger id="brand" className="h-10 text-xs rounded-xl">
-                    <SelectValue placeholder="Brand" />
-                  </SelectTrigger>
-                  <SelectContent className="rounded-xl max-h-60">
-                    {brandsList.map((b) => (
-                      <SelectItem key={b} value={b}>
-                        {b}
-                      </SelectItem>
-                    ))}
-                    <SelectItem
-                      value="__add_new_brand__"
-                      className="text-primary font-semibold border-t border-border mt-1 cursor-pointer"
-                    >
-                      + Add New Brand...
+              <Label htmlFor="brand" className="text-xs font-bold">
+                Brand <span className="text-destructive">*</span>
+              </Label>
+              <Select
+                value={formValues.brand}
+                onValueChange={(val) => updateField("brand", val)}
+              >
+                <SelectTrigger id="brand" className="h-10 text-xs rounded-xl">
+                  <SelectValue placeholder="Brand" />
+                </SelectTrigger>
+                <SelectContent className="rounded-xl max-h-60">
+                  {BRANDS.map((b) => (
+                    <SelectItem key={b} value={b}>
+                      {b}
                     </SelectItem>
-                  </SelectContent>
-                </Select>
-              )}
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
 
             <div className="space-y-1.5">

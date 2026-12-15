@@ -177,9 +177,9 @@ export function CustomerReviews({ productId, productTitle }: CustomerReviewsProp
           </Button>
         </div>
       ) : (
-        /* Flipkart Style Reviews Display */
+        /* Reviews Display */
         <div className="space-y-8">
-          {/* Flipkart Summary Card */}
+          {/* Summary Card */}
           <div className="p-6 rounded-2xl bg-card border border-border grid gap-6 md:grid-cols-[240px_1fr] items-center">
             {/* Big Rating Pill & Score */}
             <div className="flex flex-col items-center justify-center text-center p-4 border-b md:border-b-0 md:border-r border-border">
@@ -200,7 +200,7 @@ export function CustomerReviews({ productId, productTitle }: CustomerReviewsProp
               </span>
             </div>
 
-            {/* Flipkart Star Progress Bars */}
+            {/* Star Progress Bars */}
             <div className="space-y-2 max-w-md">
               {[5, 4, 3, 2, 1].map((starVal) => {
                 const count = stats.breakdown[starVal as 1 | 2 | 3 | 4 | 5] || 0;
@@ -232,7 +232,7 @@ export function CustomerReviews({ productId, productTitle }: CustomerReviewsProp
             </div>
           </div>
 
-          {/* Flipkart Style Reviews List */}
+          {/* Reviews List */}
           <div className="space-y-4">
             {reviews.map((rev) => (
               <div

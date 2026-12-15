@@ -106,16 +106,16 @@ export function HeroProductsBanner({
         : [];
 
   const finalBadge =
-    badgeText || (isFeaturePhone ? "THE CLASSIC SERIES" : "SIOL — 2026 FLAGSHIP series");
+    badgeText || (isFeaturePhone ? "THE CLASSIC SERIES" : "SIOL SP Series ");
   const finalTitlePrimary =
-    titlePrimary || (isFeaturePhone ? "DURABLE " : "TITANIUM ");
+    titlePrimary || (isFeaturePhone ? "Built to " : "Unfold new ");
   const finalTitleAccent =
-    titleAccent || (isFeaturePhone ? "KEYPAD" : "STRENGTH");
+    titleAccent || (isFeaturePhone ? "endure" : "Possibilities");
   const finalDescription =
     description ||
     (isFeaturePhone
-      ? "Legendary battery endurance meets rugged tactile reliability."
-      : "Supreme computing power meets aerospace-grade durability.");
+      ? "One charge that keeps going for days. Buttons you can feel, menus you can trust. Built for fields, markets and busy streets.SIOL"
+      : "Capture, create and connect without limits. Speed you can feel, quality you can trust.SIOL. Engineered for what's next");
   const finalBullets =
     bulletPoints ||
     (isFeaturePhone

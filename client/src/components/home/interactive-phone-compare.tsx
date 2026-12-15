@@ -91,40 +91,29 @@ function deriveSpec(desc: string, title: string, brand: string) {
 
   // Chipset
   let chipset = "Flagship AI Silicon (3nm Architecture)";
-  if (combined.includes("a18")) chipset = "Apple A18 Pro Bionic (3nm)";
-  else if (combined.includes("a17")) chipset = "Apple A17 Pro (3nm)";
-  else if (combined.includes("snapdragon 8 elite")) chipset = "Qualcomm Snapdragon 8 Elite";
-  else if (combined.includes("snapdragon 8 gen 3")) chipset = "Qualcomm Snapdragon 8 Gen 3";
-  else if (combined.includes("snapdragon")) chipset = "Qualcomm Snapdragon Octa-Core";
-  else if (combined.includes("tensor g4")) chipset = "Google Tensor G4 + Titan M2";
-  else if (combined.includes("tensor")) chipset = "Google Tensor AI Silicon";
-  else if (combined.includes("dimensity 9400")) chipset = "MediaTek Dimensity 9400";
-  else if (combined.includes("dimensity")) chipset = "MediaTek Dimensity Flagship";
-  else if (brand.toLowerCase() === "apple") chipset = "Apple Silicon Bionic";
+  if (combined.includes("4nm")) chipset = "SiOL AI Octa-Core (4nm)";
+  else if (combined.includes("6nm")) chipset = "SiOL AI Octa-Core (6nm)";
+  else if (combined.includes("5g")) chipset = "SiOL 5G Octa-Core Processor";
+  else if (brand.toLowerCase() === "siol") chipset = "SiOL AI Octa-Core Processor";
 
   // Display
   let display = "120Hz LTPO Ultra-Smooth AMOLED Display";
   if (combined.includes("185hz")) display = "185Hz AMOLED Esports Pro Display";
   else if (combined.includes("144hz")) display = "144Hz HDR10+ Gaming Display";
-  else if (combined.includes("retina")) display = "Super Retina XDR OLED (120Hz)";
-  else if (combined.includes("dynamic amoled")) display = "Dynamic AMOLED 2X (120Hz LTPO)";
   else if (combined.includes("amoled")) display = "120Hz Fluid AMOLED Display";
   else if (combined.includes("oled")) display = "120Hz OLED High-Brightness Screen";
 
   // Camera
   let camera = "Ultra-High Dynamic Range Cinema Camera";
-  if (combined.includes("200mp")) camera = "200MP Quad Matrix ProVisual Matrix";
-  else if (combined.includes("leica")) camera = "Leica Co-Engineered Quad Camera System";
-  else if (combined.includes("hasselblad")) camera = "50MP Hasselblad HyperTone Camera";
+  if (combined.includes("108mp")) camera = "108MP SiOL Pro Camera System";
   else if (combined.includes("50mp")) camera = "50MP Ultra-Clear Dual/Triple Sensor";
-  else if (combined.includes("48mp")) camera = "48MP Fusion Pro Camera with OIS";
+  else if (combined.includes("48mp")) camera = "48MP SiOL Pro Camera with OIS";
 
   // Battery
   let battery = "High-Density Endurance Battery + Turbo Charging";
   if (combined.includes("6000mah") || combined.includes("6,000 mah")) battery = "6,000 mAh Glacier Battery + Hyper Charge";
   else if (combined.includes("5500mah") || combined.includes("5,500 mah")) battery = "5,500 mAh + Ultra Fast Turbo";
   else if (combined.includes("5000mah") || combined.includes("5,000 mah")) battery = "5,000 mAh All-Day Battery";
-  else if (combined.includes("magsafe")) battery = "All-Day Battery + Qi2 MagSafe Wireless";
 
   return { chipset, display, camera, battery };
 }

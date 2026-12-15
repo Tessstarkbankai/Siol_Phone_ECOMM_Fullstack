@@ -161,20 +161,10 @@ export function CustomerNavbar() {
 
         return (
           cat.includes("smartphone") ||
-          cat.includes("phone") ||
+          cat.includes("Feature Phone") ||
           cat.includes("flagship") ||
           cat.includes("camera") ||
-          cat.includes("foldable") ||
-          cat.includes("flip") ||
           cat.includes("5g") ||
-          cat.includes("gaming") ||
-          title.includes("iphone") ||
-          title.includes("galaxy") ||
-          title.includes("pixel") ||
-          title.includes("xiaomi") ||
-          title.includes("oneplus") ||
-          title.includes("nothing") ||
-          title.includes("rog phone") ||
           title.includes("siol")
         );
       });
@@ -495,7 +485,7 @@ export function CustomerNavbar() {
         <CustomerCartAndCheckoutDrawer />
       </div>
 
-      {/* Horizontal Dropdown Mega Panel on Desktop Nav Hover (Samsung-Inspired Animated Image Cards) */}
+      {/* Horizontal Dropdown Mega Panel on Desktop Nav Hover (Animated Image Cards) */}
       {isMegaPanelOpen ? (
         <div
           onMouseEnter={handleMouseEnter}
@@ -503,7 +493,7 @@ export function CustomerNavbar() {
           className="absolute left-0 right-0 top-full z-50 border-b border-neutral-200 bg-white/98 backdrop-blur-xl shadow-2xl animate-in fade-in-0 slide-in-from-top-2 duration-200"
         >
           <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8 space-y-4">
-            {/* Top Navigation Strip: Samsung-style Minimal Category Tabs + View All CTA */}
+            {/* Top Navigation Strip: Minimal Category Tabs + View All CTA */}
             <div className="flex items-center justify-between border-b border-neutral-200/90 pb-3 gap-4">
               <div className="flex items-center gap-1 sm:gap-2 py-0.5">
                 {megaTabs.map((tab) => {
@@ -637,7 +627,7 @@ export function CustomerNavbar() {
                         </div>
                       </div>
 
-                      {/* Samsung-Inspired On-Hover Detail Drawer (Slides Up Seamlessly) */}
+                      {/* On-Hover Detail Drawer (Slides Up Seamlessly) */}
                       <div className="absolute inset-x-0 bottom-0 bg-white/98 backdrop-blur-md p-3.5 border-t border-neutral-200/90 shadow-xl translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out flex flex-col gap-2.5 z-20">
                         {/* Specs Highlight */}
                         <div className="space-y-1">
@@ -714,12 +704,6 @@ export function CustomerNavbar() {
                     <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-none bg-neutral-200/80 group-hover:bg-white/10 transition">
                       <Grid2X2 className="h-5 w-5" />
                     </div>
-                    <h4 className="text-sm font-bold tracking-tight">
-                      Browse All Models
-                    </h4>
-                    <p className="text-xs text-neutral-500 group-hover:text-neutral-400 transition">
-                      Discover complete range of 5G flagships, foldables & audio.
-                    </p>
                   </div>
                   <div className="inline-flex items-center justify-center gap-1 text-xs font-bold underline underline-offset-4">
                     <span>View Catalog</span>
@@ -730,7 +714,7 @@ export function CustomerNavbar() {
             </div>
             )}
 
-            {/* Bottom Samsung-Style Utility Bar (Warranty, Orders, B2B) */}
+            {/* Bottom Utility Bar (Warranty, Orders, B2B) */}
             <div className="pt-3 border-t border-neutral-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500">
               <div className="flex items-center gap-3 text-[11px]">
                 <span className="flex items-center gap-1 font-semibold text-neutral-800">

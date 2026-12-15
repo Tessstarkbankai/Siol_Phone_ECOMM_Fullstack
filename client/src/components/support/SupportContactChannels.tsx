@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   Calendar,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { SUPPORT_CONFIG, isSupportLiveNow } from "@/config/support";
 
@@ -45,6 +46,13 @@ export function SupportContactChannels() {
           <p className="text-base sm:text-lg text-[#86868b] max-w-2xl mx-auto font-normal leading-relaxed">
             Choose how you&apos;d like to get help. We&apos;re here to assist you by phone, chat, email, or in person.
           </p>
+          <Link
+            to="/support/contact-us"
+            className="inline-flex items-center gap-1 text-sm font-medium text-[#0071e3] hover:underline"
+          >
+            View all contact details, grievance officer &amp; corporate address
+            <ExternalLink className="h-3.5 w-3.5" />
+          </Link>
         </div>
 
         {/* 4 Official Contact Channel Cards */}

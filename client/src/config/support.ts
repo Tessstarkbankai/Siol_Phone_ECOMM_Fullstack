@@ -217,7 +217,6 @@ export const AUTHORIZED_SERVICE_CENTERS: ServiceCenter[] = [
     mapsUrl: "https://maps.google.com/?q=100+Feet+Road+Indiranagar+Bengaluru",
     isFlagshipLounge: true,
     services: [
-      "Foldable Display Care & Hinge Tuning",
       "Express Battery Replacement",
       "Laser Back Glass Replacement",
       "Microphone & Speaker Cleaning",
@@ -477,7 +476,6 @@ export const AUTHORIZED_SERVICE_CENTERS: ServiceCenter[] = [
     mapsUrl: "https://maps.google.com/?q=Koregaon+Park+Pune",
     isFlagshipLounge: true,
     services: [
-      "Foldable & Curved Screen Service",
       "High-Precision Thermal Gel Refresh",
       "Genuine Battery Installation",
       "Data Transfer & Device Setup",
@@ -641,7 +639,7 @@ export const SUPPORT_TOPICS: SupportTopic[] = [
     id: "camera-blur",
     title: "Camera out of focus or blurry photos",
     category: "camera",
-    keywords: ["camera", "blur", "focus", "macro", "periscope", "lens", "hasselblad"],
+    keywords: ["camera", "blur", "focus", "macro", "periscope", "lens"],
     summary: "Clean periscope optics, test laser autofocus sensor, and reset camera preferences to factory defaults.",
     steps: [
       "Gently wipe the camera island glass with a clean microfiber cloth. Ensure no oil film obscures the laser autofocus emitter.",

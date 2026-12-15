@@ -102,10 +102,10 @@ const FLAGSHIP_SLIDES: SlideItem[] = [
     secondaryCtaText: "Learn more",
     secondaryCtaLink: "/collections",
     specChips: [
-      "7.6\" Dynamic AMOLED",
-      "Ray Tracing Gaming",
-      "Circle to Search",
-      "Armor Hinge",
+      "6.7\" 120Hz Display",
+      "6,000 mAh Battery",
+      "Dual 5G SIM",
+      "50MP Camera",
     ],
   },
   {
@@ -474,7 +474,7 @@ export function HeroCarousel({ banners }: HeroCarouselProps) {
         </div>
         */}
 
-        {/* BOTTOM SAMSUNG-STYLE TAB DOCK (Centered at Bottom) */}
+        {/* BOTTOM TAB DOCK (Centered at Bottom) */}
         <div className="absolute bottom-2 sm:bottom-5 left-1/2 -translate-x-1/2 z-30 w-auto max-w-fit px-0 sm:px-4">
           <div className="flex items-center gap-1.5 sm:gap-4 rounded-full bg-black/50 backdrop-blur-2xl border border-white/20 px-2.5 sm:px-4 py-1 sm:py-2 shadow-2xl">
             {/* Mobile: Compact dot/dash indicators */}

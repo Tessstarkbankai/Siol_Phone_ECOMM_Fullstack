@@ -170,7 +170,7 @@ export function CommunityGalleryManager() {
         <div>
           <h2 className="text-xl font-bold tracking-tight text-foreground flex items-center gap-2">
             <Sparkles className="h-5 w-5 text-primary" />
-            <span>OPPO-Style Community Carousel Gallery</span>
+            <span>SiOL Community Carousel Gallery</span>
           </h2>
           <p className="text-sm text-muted-foreground mt-1">
             Manage photography cards displayed in the horizontal moving community showcase.

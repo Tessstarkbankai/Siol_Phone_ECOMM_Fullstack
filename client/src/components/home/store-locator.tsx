@@ -20,8 +20,8 @@ export function StoreLocator() {
                 <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 leading-tight">
                   Experience Flagships in Person
                 </h2>
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                  Visit our premier experience lounges in Mumbai, Delhi, Bengaluru, and Hyderabad to test 100x zoom cameras, foldable displays, and receive hands-on device setup by certified specialists.
+                <p className="text-sm sm:text-base md:text-lg text-slate-700 leading-relaxed max-w-xl">
+                  Visit the SiOL Flagship Experience Center to explore the latest SiOL smartphones, audio devices, and accessories. Enjoy hands-on demos, instant trade-in diagnostics, and same-day screen replacements.
                 </p>
               </div>
 
@@ -34,7 +34,7 @@ export function StoreLocator() {
                   </div>
                   <div className="space-y-0.5">
                     <h4 className="text-base font-black text-slate-900">
-                      NEXUS Flagship Experience Center & Tech Hub
+                      SiOL Flagship Experience Center
                     </h4>
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                       Shop 101-104, Cyber Galleria Mall, High Street Phoenix, Lower Parel, Mumbai

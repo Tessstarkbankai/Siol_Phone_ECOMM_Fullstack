@@ -126,7 +126,7 @@ export function CollectionDetails() {
           productTitle={product.title}
         />
 
-        {/* Flipkart-Style Customer Ratings & Reviews */}
+        {/* Customer Ratings & Reviews */}
         <CustomerReviews
           productId={product._id}
           productTitle={product.title}
