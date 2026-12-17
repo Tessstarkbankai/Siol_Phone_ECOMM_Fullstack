@@ -366,6 +366,11 @@ export function Footer() {
               </h4>
               <ul className="space-y-2 text-xs sm:text-sm text-neutral-600">
                 <li>
+                  <Link to="/siol-world" className="hover:text-primary transition">
+                    SiOL World
+                  </Link>
+                </li>
+                <li>
                   <Link to="/collections?sort=recent" className="hover:text-primary transition">
                     Flagship 5G Series
                   </Link>

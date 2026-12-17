@@ -40,6 +40,7 @@ import QualityPolicyPage from "./pages/customer/QualityPolicy";
 import UserManualsPage from "./pages/customer/UserManuals";
 import PrivacyPolicyPage from "./pages/customer/PrivacyPolicy";
 import TermsPage from "./pages/customer/Terms";
+import SiolWorldPage from "./pages/customer/SiolWorld";
 import NotFoundPage from "./pages/NotFound";
 
 import { isMultiVendorEnabled } from "./config/features";
@@ -58,6 +59,10 @@ export const router = createBrowserRouter([
       {
         path: "about",
         element: <AboutPage />,
+      },
+      {
+        path: "siol-world",
+        element: <SiolWorldPage />,
       },
       {
         path: "contact",
